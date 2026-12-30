@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="vi" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cách tính điểm trắc nghiệm Đúng/Sai, trả lời ngắn (có công cụ)</title>
+  <meta name="description" content="Công cụ tính điểm đề trắc nghiệm ba phần theo từng môn: ABCD 0,25; Đúng/Sai 0,1 – 0,25 – 0,5 – 1; trả lời ngắn 0,5 (Toán) hoặc 0,25 điểm.">
+  <meta name="apple-itunes-app" content="app-id=6831424335">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b161d" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://minhthang2811.github.io/chamdiemtracnghiem-support/tinh-diem/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:site_name" content="Chấm Điểm TN">
+  <meta property="og:title" content="Tính điểm trắc nghiệm đề ba phần">
+  <meta property="og:description" content="Chọn môn, nhập số câu đúng, ra ngay điểm Đúng/Sai và trả lời ngắn.">
+  <meta property="og:url" content="https://minhthang2811.github.io/chamdiemtracnghiem-support/tinh-diem/">
+  <meta property="og:image" content="https://minhthang2811.github.io/chamdiemtracnghiem-support/images/og-tinh-diem.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Chấm Điểm TN", "item": "https://minhthang2811.github.io/chamdiemtracnghiem-support/"}, {"@type": "ListItem", "position": 2, "name": "Tính điểm trắc nghiệm", "item": "https://minhthang2811.github.io/chamdiemtracnghiem-support/tinh-diem/"}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Đến nội dung chính</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../"><img src="../icon.png" alt="" width="36" height="36">Chấm Điểm TN</a>
+      <nav class="site-nav" aria-label="Trang">
+        <a href="../phieu-trac-nghiem/">Phiếu PDF</a>
+        <a href="../tinh-diem/" aria-current="page">Tính điểm</a>
+        <a href="../#hoi-dap">Hỗ trợ</a>
+      </nav>
+      <a class="btn btn-small" href="https://apps.apple.com/vn/app/id6831424335?l=vi">Tải ứng dụng</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero hero-page">
+      <div class="wrap">
+        <h1>Tính điểm trắc nghiệm đề ba&nbsp;phần: ABCD, Đúng/Sai, trả&nbsp;lời&nbsp;ngắn</h1>
+        <p class="lede">Chọn môn rồi nhập số câu đúng. Điểm tính theo thang 10 của đề thi tốt nghiệp THPT từ năm 2025.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:16px">
+      <div class="wrap" style="max-width:800px">
+        <noscript><p class="note">Trình duyệt đang tắt JavaScript nên công cụ không chạy. Thầy cô xem bảng tính điểm bên dưới.</p></noscript>
+        <form class="calc" id="calc">
+          <fieldset>
+            <legend>Môn thi</legend>
+            <div class="opts">
+              <label><input type="radio" name="mon" value="toan" checked>Toán</label>
+              <label><input type="radio" name="mon" value="tn">Lí, Hóa, Sinh, Địa</label>
+              <label><input type="radio" name="mon" value="xh">Sử, GDKT&amp;PL, Công nghệ, Tin</label>
+              <label><input type="radio" name="mon" value="nn">Ngoại ngữ</label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Phần I</legend>
+            <label class="hint" for="p1">Số câu ABCD đúng</label>
+            <div class="range"><input type="range" id="p1" min="0" max="12" value="12"><output for="p1" id="o1">12/12 câu</output></div>
+          </fieldset>
+          <fieldset id="f2">
+            <legend>Phần II</legend>
+            <p class="hint">Mỗi câu Đúng/Sai đúng mấy ý?</p>
+            <div class="row head" aria-hidden="true"><span></span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span></div>
+            <div class="row" role="radiogroup" aria-label="Câu 1, số ý đúng"><span>Câu 1</span><label><input type="radio" name="d1" value="0" aria-label="0 ý đúng"></label><label><input type="radio" name="d1" value="1" aria-label="1 ý đúng"></label><label><input type="radio" name="d1" value="2" aria-label="2 ý đúng"></label><label><input type="radio" name="d1" value="3" aria-label="3 ý đúng"></label><label><input type="radio" name="d1" value="4" aria-label="4 ý đúng" checked></label></div>
+            <div class="row" role="radiogroup" aria-label="Câu 2, số ý đúng"><span>Câu 2</span><label><input type="radio" name="d2" value="0" aria-label="0 ý đúng"></label><label><input type="radio" name="d2" value="1" aria-label="1 ý đúng"></label><label><input type="radio" name="d2" value="2" aria-label="2 ý đúng"></label><label><input type="radio" name="d2" value="3" aria-label="3 ý đúng"></label><label><input type="radio" name="d2" value="4" aria-label="4 ý đúng" checked></label></div>
+            <div class="row" role="radiogroup" aria-label="Câu 3, số ý đúng"><span>Câu 3</span><label><input type="radio" name="d3" value="0" aria-label="0 ý đúng"></label><label><input type="radio" name="d3" value="1" aria-label="1 ý đúng"></label><label><input type="radio" name="d3" value="2" aria-label="2 ý đúng"></label><label><input type="radio" name="d3" value="3" aria-label="3 ý đúng"></label><label><input type="radio" name="d3" value="4" aria-label="4 ý đúng" checked></label></div>
+            <div class="row" role="radiogroup" aria-label="Câu 4, số ý đúng"><span>Câu 4</span><label><input type="radio" name="d4" value="0" aria-label="0 ý đúng"></label><label><input type="radio" name="d4" value="1" aria-label="1 ý đúng"></label><label><input type="radio" name="d4" value="2" aria-label="2 ý đúng"></label><label><input type="radio" name="d4" value="3" aria-label="3 ý đúng"></label><label><input type="radio" name="d4" value="4" aria-label="4 ý đúng" checked></label></div>
+          </fieldset>
+          <fieldset id="f3">
+            <legend>Phần III</legend>
+            <label class="hint" for="p3">Số câu trả lời ngắn đúng</label>
+            <div class="range"><input type="range" id="p3" min="0" max="6" value="6"><output for="p3" id="o3">6/6 câu</output></div>
+          </fieldset>
+          <div class="result" role="status" aria-live="polite">
+            <div class="score"><span id="total">10</span><small>/10</small></div>
+            <p id="parts">Phần I: 3 điểm<br>Phần II: 4 điểm<br>Phần III: 3 điểm</p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section tint" id="cach-tinh">
+      <div class="wrap">
+        <h2>Cách tính điểm từng phần</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Phần</th><th scope="col">Cách tính</th><th scope="col" class="num">Điểm</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">I. Chọn A, B, C, D</th><td>Mỗi câu đúng</td><td class="num">0,25</td></tr>
+              <tr><th scope="row" rowspan="4">II. Đúng/Sai</th><td>Đúng 1 trong 4 ý</td><td class="num">0,1</td></tr>
+              <tr><td>Đúng 2 trong 4 ý</td><td class="num">0,25</td></tr>
+              <tr><td>Đúng 3 trong 4 ý</td><td class="num">0,5</td></tr>
+              <tr><td>Đúng cả 4 ý</td><td class="num">1</td></tr>
+              <tr><th scope="row" rowspan="2">III. Trả lời ngắn</th><td>Mỗi câu đúng, môn Toán</td><td class="num">0,5</td></tr>
+              <tr><td>Mỗi câu đúng, các môn khác</td><td class="num">0,25</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Theo cấu trúc và biểu điểm Bộ GD&amp;ĐT công bố cho kỳ thi tốt nghiệp THPT từ năm 2025. Bài kiểm tra trên lớp có thể chia điểm khác, tùy quy định của trường.</p>
+        <h3 style="margin-top:40px">Ví dụ: vì sao điểm Đúng/Sai không chia đều?</h3>
+        <p class="muted" style="margin-top:8px;max-width:44em">Một câu Đúng/Sai có 4 ý. Học sinh đúng 3 ý chỉ được 0,5 điểm, bằng nửa số điểm khi đúng cả 4 ý. Bốn câu, mỗi câu đúng 3 ý thì Phần II được 4 × 0,5 = 2 điểm, không phải 3 điểm.</p>
+        <p class="muted" style="margin-top:14px">Cần phiếu cho học sinh tô? <a href="../phieu-trac-nghiem/">Tải phiếu trả lời trắc nghiệm PDF</a>.</p>
+      </div>
+    </section>
+
+    <section class="end">
+      <div class="wrap">
+        <div>
+          <h2>Có cả xấp bài? Để iPhone cộng điểm</h2>
+          <p class="lede">Chấm Điểm TN đọc phiếu bằng camera và tự tính cả ba phần theo đúng cách chia điểm này. 100 phiếu đầu miễn phí.</p>
+          <div class="get">
+            <a class="btn" href="https://apps.apple.com/vn/app/id6831424335?l=vi">Tải miễn phí trên App Store</a>
+            <button class="btn btn-line" type="button" hidden data-share="Công cụ tính điểm trắc nghiệm đề ba phần (Đúng/Sai, trả lời ngắn):">Gửi cho đồng nghiệp</button>
+          </div>
+          <p class="share-status" role="status"></p>
+        </div>
+        <img class="end-qr" src="../images/qr-app-store.svg" width="150" height="150" loading="lazy" alt="Mã QR mở Chấm Điểm TN trên App Store. Quét bằng camera iPhone.">
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <nav aria-label="Chân trang">
+        <a href="../">Ứng dụng</a>
+        <a href="../phieu-trac-nghiem/">Phiếu trắc nghiệm PDF</a>
+        <a href="../tinh-diem/">Tính điểm trắc nghiệm</a>
+        <a href="../#lien-he">Liên hệ hỗ trợ</a>
+        <a href="../privacy/">Quyền riêng tư</a>
+      </nav>
+      <p>© 2026 Thang Hoang. App Store, iPhone và iPad là nhãn hiệu của Apple Inc.</p>
+      <p>QM, TNMaker, Azota, UnT, VNEDU và SMAS là tên của các đơn vị sở hữu tương ứng. Chấm Điểm TN là ứng dụng độc lập, không liên kết với các đơn vị này hay với Bộ GD&amp;ĐT.</p>
+    </div>
+  </footer>
+  <script src="../site.js" defer></script>
+  <script>
+    (function () {
+      // Counts per part and points per short answer, from the published structure of the graduation exam (since 2025).
+      var MON = { toan: [12, 4, 6, 0.5], tn: [18, 4, 6, 0.25], xh: [24, 4, 0, 0], nn: [40, 0, 0, 0] }, TIER = [0, 0.1, 0.25, 0.5, 1];
+      var f = document.getElementById('calc'), p1 = document.getElementById('p1'), p3 = document.getElementById('p3');
+      function el(id) { return document.getElementById(id); }
+      function vn(x) { return String(Math.round(x * 100) / 100).replace('.', ','); }
+      function mon() { return MON[f.elements.mon.value]; }
+      function show() {
+        var m = mon(), a = p1.value * 0.25, b = 0, c = p3.value * m[3], parts = ['Phần I: ' + vn(a) + ' điểm'];
+        if (m[1]) { for (var q = 1; q <= m[1]; q++) b += TIER[+f.elements['d' + q].value]; parts.push('Phần II: ' + vn(b) + ' điểm'); }
+        if (m[2]) parts.push('Phần III: ' + vn(c) + ' điểm');
+        el('o1').textContent = p1.value + '/' + m[0] + ' câu';
+        el('o3').textContent = p3.value + '/' + m[2] + ' câu';
+        el('total').textContent = vn(a + b + c);
+        el('parts').innerHTML = parts.join('<br>');
+      }
+      function pick() {
+        var m = mon();
+        p1.max = m[0]; p1.value = m[0];
+        p3.max = m[2]; p3.value = m[2];
+        el('f2').hidden = !m[1]; el('f3').hidden = !m[2];
+        show();
+      }
+      f.addEventListener('input', function (e) { if (e.target.name === 'mon') pick(); else show(); });
+      f.addEventListener('submit', function (e) { e.preventDefault(); });
+      pick();
+    })();
+  </script>
+</body>
+</html>
