@@ -84,10 +84,10 @@ img { display: block; max-width: 100%; height: auto; }
 .btn-line:hover { background: var(--wash); }
 
 /* Hero */
-.hero { background: var(--wash); }
+.hero { background: var(--wash); overflow-x: clip; }
 .hero .wrap { display: grid; gap: 32px; padding-block: 36px 48px; align-items: center; }
 .lede { font-size: 1.16rem; color: var(--muted); max-width: 34em; margin-top: 18px; }
-.get { display: flex; align-items: center; gap: 22px; margin-top: 28px; }
+.get { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 22px; margin-top: 28px; }
 .get .qr { display: none; }
 .terms { margin-top: 14px; color: var(--muted); font-size: .98rem; max-width: 32em; }
 .terms strong { color: var(--ink); }
